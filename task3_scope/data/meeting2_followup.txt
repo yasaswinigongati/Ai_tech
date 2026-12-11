@@ -1,0 +1,18 @@
+Ravi: Thanks for the quick follow-up, Maria. You had changes after reading the proposal?
+Maria: Yes. First, forget the badges. After thinking, I don't want to rate plumbers, it could cause fights. Drop them completely. I'll just keep the verified tick in my own spreadsheet.
+Ravi: Understood, badges are out. What else?
+Maria: The search. I thought more about it. What I need is search by distance. A homeowner enters their zip code and picks 10, 25 or 50 miles, and sees plumbers within that radius. The keyword thing I mentioned, leaking pipe, that still matters but distance is the main one.
+Ravi: So radius search by zip code is the priority, keywords second.
+Maria: Right.
+Ravi: Job board, still wanted?
+Maria: Yes, same as before. But one change: the plumber should get an email when a job is posted in their area, not just see it on the board.
+Ravi: Okay, so email alerts for new jobs, matched to the plumber's service area.
+Maria: Yes. Oh, and for payments, besides Stripe I now also want Apple Pay for plumbers paying on phones.
+Ravi: Apple Pay through Stripe works, we'll check. The colours and the Spanish switcher, any change?
+Maria: No change. Same as before.
+Ravi: Good. Anything new?
+Maria: Yes. A friend suggested WhatsApp. I want homeowners to get a WhatsApp message when a plumber replies to their job. And a mobile app, maybe, a simple iPhone app for plumbers to see jobs. Not sure, think about it.
+Ravi: Both are new since the proposal. Those would be quoted separately.
+Maria: Fine, give me a price for both.
+Ravi: Will do. Timeline stays the same?
+Maria: Stripe and colours first, as I said.

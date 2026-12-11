@@ -1,0 +1,29 @@
+Ravi: Thanks for making time, Maria. Tell me about the business first.
+Maria: Sure. We run PlumbConnect, a directory for plumbers in Texas. About 400 plumbers pay us monthly to be listed. Homeowners search and contact them. We're on your platform already, about a year.
+Ravi: Good. What's not working?
+Maria: Honestly the search is bad. People type "leaking pipe" and get nothing. I want the search to be better, smarter. Also homeowners want to find plumbers near them, not just in the same city.
+Ravi: Okay, we'll come back to what better means. What else?
+Maria: Second thing, I want a job board. Homeowners post a job, like "water heater replacement in Austin", and plumbers can see it and send a quote. Plumbers would pay extra to see the jobs.
+Ravi: That's a big one. Who pays, the homeowner or the plumber?
+Maria: The plumber pays a monthly fee for job access. Homeowners post free.
+Ravi: And does the plumber reply inside the site, or by email?
+Maria: Inside the site, I guess. Whatever is easiest.
+Ravi: Understood. Next?
+Maria: Payments. Right now we only take PayPal. Plumbers keep asking to pay by credit card. I want Stripe.
+Ravi: Stripe for the monthly membership, correct?
+Maria: Yes, and also for the job board fee later.
+Ravi: Okay.
+Maria: Then I'd like badges. Like "Verified" or "Top Rated" next to the plumber's name. Plumbers love that stuff.
+Ravi: Who decides who gets Verified?
+Maria: Me. I check their licence and tick a box.
+Ravi: Good to know. Anything on the design side?
+Maria: The site looks old. I want the header blue instead of the grey, and the buttons orange to match our new logo. I'll send you the logo.
+Ravi: Easy enough. Anything else?
+Maria: Yes, a lot of homeowners in Texas speak Spanish. I want the site available in Spanish too. A switch at the top.
+Ravi: Do plumbers also enter their listings in Spanish, or just the site menus and buttons?
+Maria: Just the menus and buttons. Listings stay as they are.
+Ravi: Perfect. And I should ask, deadline?
+Maria: I'd love to have the Stripe thing and the colours in a month. The rest, when it's ready, but before summer.
+Ravi: Okay. Last question, do you have the old plumber data anywhere else, or is everything already in the platform?
+Maria: Everything's in the platform. Oh, one more thing, I want to get an email whenever a new plumber signs up so I can verify them quickly.
+Ravi: Noted. I'll write this up and send you a proposal.

@@ -1,0 +1,19 @@
+Dev: Welcome, Arun. Tell me what you have in mind for the yoga studio.
+Arun: We have three studios in Pune. Right now people call to book classes and it's chaos. I want online booking.
+Dev: Online booking of classes, with a calendar?
+Arun: Yes, a weekly timetable, people click a class, pay, done. Classes have a limit of 20 people. If full, a waiting list.
+Dev: Payments, which gateway?
+Arun: Razorpay, we use it already for the shop.
+Dev: And memberships, like a 10-class pack?
+Arun: Yes, packs and a monthly unlimited. The system should deduct a class from the pack automatically.
+Dev: Do you want cancellation rules?
+Arun: Cancel up to 6 hours before and the credit comes back. After that, it's lost.
+Dev: And reminders?
+Arun: An SMS the evening before. And teachers should see their attendance list on their phone.
+Dev: Do you have the current member list somewhere?
+Arun: In an Excel. About 900 members. I'd like to bring them in so they don't have to register again.
+Dev: Okay. Any design preferences?
+Arun: Simple. Our colours are green and white. Honestly I don't care much, I want it to work.
+Arun: One more, I want a report every month showing which classes are full and which are empty so I can change the timetable.
+Dev: Great. Budget?
+Arun: Whatever is sensible. I need it fast, before the festival season.

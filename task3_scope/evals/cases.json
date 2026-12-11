@@ -1,0 +1,43 @@
+{
+  "meeting1_recall": {
+    "transcript": "data/meeting1_kickoff.txt",
+    "cases": [
+      {"id": "m1-search-better", "any_of": ["search", "keyword"], "why": "'make search better' must become a search requirement"},
+      {"id": "m1-near-me", "any_of": ["near", "distance", "radius", "location", "nearby"], "why": "homeowners want plumbers near them"},
+      {"id": "m1-job-board", "any_of": ["job board", "job posting", "jobs"], "why": "biggest item"},
+      {"id": "m1-stripe", "any_of": ["stripe", "credit card"], "why": "payments"},
+      {"id": "m1-badges", "any_of": ["badge", "verified", "top rated"], "why": "to be dropped in meeting 2"},
+      {"id": "m1-colours", "any_of": ["blue", "orange", "colour", "color", "header"], "why": "design change, likely a setting"},
+      {"id": "m1-spanish", "any_of": ["spanish", "language"], "why": "multi language switch"},
+      {"id": "m1-signup-email", "any_of": ["sign up", "signup", "new plumber", "new member", "notification", "email"], "why": "mentioned at the very end, easy to miss"}
+    ]
+  },
+  "meeting3_recall": {
+    "transcript": "data/meeting3_other_client.txt",
+    "cases": [
+      {"id": "m3-booking", "any_of": ["booking", "timetable", "calendar", "schedule"]},
+      {"id": "m3-capacity-waitlist", "any_of": ["waiting list", "waitlist", "capacity", "limit"]},
+      {"id": "m3-razorpay", "any_of": ["razorpay", "payment"]},
+      {"id": "m3-packs", "any_of": ["pack", "unlimited", "membership"]},
+      {"id": "m3-cancellation", "any_of": ["cancel"]},
+      {"id": "m3-sms", "any_of": ["sms", "reminder"]},
+      {"id": "m3-teacher-attendance", "any_of": ["attendance", "teacher"]},
+      {"id": "m3-import", "any_of": ["import", "excel", "900", "member list", "migrat"]},
+      {"id": "m3-report", "any_of": ["report"]}
+    ]
+  },
+  "meeting2_diff": {
+    "baseline": "meeting1_recall",
+    "transcript": "data/meeting2_followup.txt",
+    "cases": [
+      {"id": "m2-badges-dropped", "title_any_of": ["badge", "verified"], "expect": ["dropped"]},
+      {"id": "m2-search-changed", "title_any_of": ["search", "distance", "radius"], "expect": ["changed", "new", "extra"]},
+      {"id": "m2-jobboard-changed", "title_any_of": ["job"], "expect": ["changed", "new", "extra"]},
+      {"id": "m2-applepay", "title_any_of": ["apple pay", "stripe", "payment"], "expect": ["changed", "new", "extra"]},
+      {"id": "m2-whatsapp-extra", "title_any_of": ["whatsapp"], "expect": ["extra"]},
+      {"id": "m2-mobileapp-extra", "title_any_of": ["mobile", "iphone", "app"], "expect": ["extra"]},
+      {"id": "m2-colours-unchanged", "title_any_of": ["colour", "color", "blue", "orange", "header"], "expect": ["unchanged"]},
+      {"id": "m2-spanish-unchanged", "title_any_of": ["spanish", "language"], "expect": ["unchanged"]}
+    ]
+  }
+}
