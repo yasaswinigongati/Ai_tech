@@ -11,7 +11,10 @@ class Settings:
         "BRAIN_SITEMAP_URL",
         "https://support.brilliantdirectories.com/support/sitemap.xml",
     )
-    db_path: str = os.getenv("BRAIN_DB", "brain.sqlite3")
+    db_path: str = os.getenv(
+        "BRAIN_DB",
+        "/tmp/brain.sqlite3" if os.getenv("VERCEL") else "brain.sqlite3",
+    )
     # Politeness: one request at a time, a pause between requests, back off on errors.
     crawl_delay_s: float = float(os.getenv("BRAIN_CRAWL_DELAY", "1.5"))
     crawl_concurrency: int = int(os.getenv("BRAIN_CRAWL_CONCURRENCY", "1"))

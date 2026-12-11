@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "task1_brain.brain.api:app"

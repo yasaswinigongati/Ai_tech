@@ -78,8 +78,11 @@ class QA:
         raw = self.llm.generate(SYSTEM, f"Sources:\n{context}\n\nQuestion: {question}", json_mode=True)
         try:
             data = json.loads(_strip_fence(raw))
-            can = bool(data["can_answer"])
-            text = str(data["answer"]).strip()
+            can = data["can_answer"]
+            text = data["answer"]
+            if not isinstance(can, bool) or not isinstance(text, str):
+                raise ValueError("can_answer and answer have invalid types")
+            text = text.strip()
             used = {int(x) for x in data.get("used_sources", [])}
         except (json.JSONDecodeError, KeyError, ValueError, TypeError):
             return self._unknown(question, sources, best, create_task)  # unparseable = do not trust

@@ -149,15 +149,15 @@ class Pipeline:
             change = m.get("change", "new")
             target = by_id_new.get(m.get("match") or "")
             ev = req.evidence[0].text if req.evidence else ""
-            if target is not None:
-                touched.add(target.req.id)
             if change == "dropped" or stances[n] == "drops":
                 if target and target.status != "dropped":
+                    touched.add(target.req.id)
                     entries.append(ChangeEntry(kind="dropped", req_id=target.req.id, title=target.req.title,
                                                hours_before=target.likely_hours, hours_after=0.0, evidence=ev))
                     target.status = "dropped"
                     target.note = f"Dropped in {meeting_name}"
             elif change == "changed" and target is not None:
+                touched.add(target.req.id)
                 before = target.likely_hours
                 target.req.detail = f"{target.req.detail} UPDATE ({meeting_name}): {req.detail}"
                 if ev:

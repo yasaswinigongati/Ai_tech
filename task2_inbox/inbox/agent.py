@@ -136,7 +136,10 @@ class InboxAgent:
         prompt = f"DRAFT:\n{row['draft_body']}\n\nFINAL (what the human sent):\n{final_body}"
         try:
             d = _json(self.llm.complete("lesson", LESSON_SYSTEM, prompt, True))
-            rule, keep = str(d["rule"]).strip(), bool(d["worth_keeping"])
+            rule, keep = d["rule"], d["worth_keeping"]
+            if not isinstance(rule, str) or not isinstance(keep, bool):
+                raise TypeError("lesson fields have invalid types")
+            rule = rule.strip()
         except (json.JSONDecodeError, KeyError, TypeError):
             return None
         if not keep or len(rule) < 8 or len(rule) > 300:

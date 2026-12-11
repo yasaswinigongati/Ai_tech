@@ -124,3 +124,13 @@ def test_dont_know_opens_expert_task_and_expert_answer_flows_back(rig):
     assert not strict.answer_expert_task(a.expert_task_id, "again")
     loose = rig.qa.retrieve("quantum flux capacitor integration", 1)[0]
     assert loose.kind == "expert" and "Flux add-on" in loose.snippet
+
+
+def test_string_false_is_not_treated_as_true(rig):
+    run(rig.ing.initial_crawl())
+    rig.qa.llm.generate = lambda *_args, **_kwargs: (
+        '{"can_answer":"false","answer":"must not be trusted","used_sources":[1]}'
+    )
+    answer = rig.qa.ask("refund within 30 days")
+    assert not answer.can_answer
+    assert answer.answer.startswith("I don't know")

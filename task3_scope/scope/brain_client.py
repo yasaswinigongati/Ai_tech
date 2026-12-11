@@ -33,8 +33,20 @@ class HttpBrain:
                 r = self.client.post(f"{self.base}/ask", json={"question": question})
                 r.raise_for_status()
                 d = r.json()
-                return BrainAnswer(d["answer"], d["can_answer"], d["confidence"], [s["url"] for s in d["sources"]])
-            except (httpx.HTTPError, KeyError):
+                answer, can_answer, confidence, sources = (
+                    d["answer"], d["can_answer"], d["confidence"], d["sources"],
+                )
+                if (
+                    not isinstance(answer, str)
+                    or not isinstance(can_answer, bool)
+                    or isinstance(confidence, bool)
+                    or not isinstance(confidence, (int, float))
+                    or not isinstance(sources, list)
+                    or not all(isinstance(s, dict) and isinstance(s.get("url"), str) for s in sources)
+                ):
+                    raise ValueError("invalid Brain response")
+                return BrainAnswer(answer, can_answer, float(confidence), [s["url"] for s in sources])
+            except (httpx.HTTPError, KeyError, TypeError, ValueError):
                 if attempt == 2:
                     # Brain down must not crash the inbox: degrade to "no facts", human takes over.
                     return BrainAnswer("", False, 0.0, [])

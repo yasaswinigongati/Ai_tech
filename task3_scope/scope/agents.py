@@ -86,8 +86,20 @@ MATCH = (
 def _loads(raw: str) -> dict:
     raw = raw.strip()
     if raw.startswith("```"):
-        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0]
-    return json.loads(raw)
+        raw = raw[3:].strip()
+        if raw.startswith("json"):
+            raw = raw[4:].strip()
+        if raw.endswith("```"):
+            raw = raw[:-3].strip()
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("model reply must be a JSON object")
+    return data
+
+
+def _rows(d: dict, key: str) -> list:
+    value = d.get(key, [])
+    return value if isinstance(value, list) else []
 
 
 class Agents:
@@ -101,14 +113,14 @@ class Agents:
             p = prompt if attempt == 0 else prompt + f"\n\nYour last reply was invalid ({err}). Return valid JSON only."
             try:
                 return _loads(llm.complete(step, system, p, True))
-            except (json.JSONDecodeError, KeyError) as exc:
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
                 err = exc
         raise ValueError(f"{step}: model did not return valid JSON: {err}")
 
     def extract(self, chunk_text: str) -> list[RawRequirement]:
         d = self._call(self.llm, "extract", EXTRACT, f"<transcript>\n{chunk_text}\n</transcript>")
         out = []
-        for r in d.get("requirements", []):
+        for r in _rows(d, "requirements"):
             try:
                 out.append(RawRequirement.model_validate(r))
             except ValidationError:
@@ -120,7 +132,7 @@ class Agents:
             return raws
         d = self._call(self.llm, "consolidate", CONSOLIDATE, json.dumps([r.model_dump() for r in raws]))
         out = []
-        for r in d.get("requirements", []):
+        for r in _rows(d, "requirements"):
             try:
                 out.append(RawRequirement.model_validate(r))
             except ValidationError:
@@ -145,7 +157,7 @@ class Agents:
         payload = json.dumps([{"req_id": r.id, "title": r.title, "detail": r.detail} for r in reqs])
         d = self._call(self.llm, "clarify", CLARIFY, payload)
         qs = []
-        for q in d.get("questions", []):
+        for q in _rows(d, "questions"):
             try:
                 qs.append(Question.model_validate(q))
             except ValidationError:
@@ -156,7 +168,9 @@ class Agents:
         prompt = f"REQUIREMENT: {req.title}\n{req.detail}\nFIT: {fit.fit if fit else 'unknown'} {fit.explanation if fit else ''}"
         d = self._call(self.strong, "estimate", ESTIMATE, prompt)
         tasks = []
-        for t in d.get("tasks", []):
+        for t in _rows(d, "tasks"):
+            if not isinstance(t, dict):
+                continue
             try:
                 t["req_id"] = req.id
                 task = Task.model_validate(t)
@@ -173,10 +187,10 @@ class Agents:
                     "hours": i.likely_hours} for i in pkg.items if i.status != "dropped"]
         d = self._call(self.strong, "review", REVIEW, json.dumps(summary))
         out = []
-        for f in d.get("findings", []):
+        for f in _rows(d, "findings"):
             try:
                 out.append(ReviewFinding(severity="warning", message=str(f["message"])))
-            except KeyError:
+            except (KeyError, TypeError):
                 continue
         return out
 
@@ -192,4 +206,4 @@ class Agents:
         ex = [{"id": i.req.id, "title": i.req.title, "detail": i.req.detail} for i in existing if i.status != "dropped"]
         nw = [{"index": n, "title": r.title, "detail": r.detail} for n, r in enumerate(new)]
         d = self._call(self.llm, "match", MATCH, json.dumps({"existing": ex, "new": nw}))
-        return d.get("matches", [])
+        return _rows(d, "matches")

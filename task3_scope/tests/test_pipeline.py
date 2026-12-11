@@ -159,9 +159,29 @@ def test_new_item_before_approval_is_plain_new_not_extra():
     assert report.by_kind("new") and not report.by_kind("extra")
 
 
+def test_followup_same_match_is_reported_as_unchanged():
+    llm = llm_for(M1_REQS)
+    p = pipe(llm)
+    base = p.build("PlumbConnect", {"m1": M1})
+    llm.replies["extract"] = {"requirements": [raw("Stripe payments", "I want Stripe")]}
+    llm.replies["consolidate"] = llm.replies["extract"]
+    llm.replies["match"] = {"matches": [
+        {"index": 0, "match": base.items[0].req.id, "change": "same", "what_changed": ""},
+    ]}
+    _, report = p.update(base, "m2", M2)
+    assert report.by_kind("unchanged")
+
+
 def test_model_returning_bad_json_twice_raises_clear_error():
     llm = llm_for(M1_REQS)
     llm.replies["extract"] = "this is not json"
+    with pytest.raises(ValueError, match="extract"):
+        pipe(llm).build("P", {"m1": M1})
+
+
+def test_model_returning_non_object_json_raises_clear_error():
+    llm = llm_for(M1_REQS)
+    llm.replies["extract"] = "[]"
     with pytest.raises(ValueError, match="extract"):
         pipe(llm).build("P", {"m1": M1})
 

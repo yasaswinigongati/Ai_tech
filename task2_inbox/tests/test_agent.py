@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import random
 
+import httpx
 import pytest
 
 from inbox.agent import InboxAgent, similarity
 from inbox.autonomy import STREAK_NEEDED
-from inbox.brain_client import BrainAnswer
+from inbox.brain_client import BrainAnswer, HttpBrain
 from inbox.fakes import FakeBrain, FakeLLM
 from inbox.models import Email
 from inbox.store import Store
@@ -137,3 +138,12 @@ def test_rejected_draft_resets_streak(tmp_path):
     _, did = agent.process(howto(60))
     assert agent.record_outcome(did, None)["outcome"] == "rejected"
     assert store.get_autonomy("how_to", "payment_gateway")["streak"] == 0
+
+
+def test_http_brain_degrades_on_malformed_json():
+    def handler(_request):
+        return httpx.Response(200, text="not json")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    answer = HttpBrain(base_url="https://brain.test", client=client).ask("question")
+    assert answer.can_answer is False and answer.answer == ""
